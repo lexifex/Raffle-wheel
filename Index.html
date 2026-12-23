@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Moxy • Spin it to win it</title>
+<style>
+:root{--bg:#17151b;--panel:#211e26;--line:#39343e;--ink:#fff9ef;--muted:#bcb6c2;--pink:#ff65ac;--green:#cef4ab;--radius:20px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 30% 8%,#352031 0,transparent 45%),var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}button,input,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.4;cursor:not-allowed}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+header{max-width:1350px;margin:auto;padding:24px 32px 15px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:24px;font-weight:950;letter-spacing:-1.5px;color:var(--pink)}.brand span{font-size:11px;letter-spacing:2px;margin-left:8px;color:var(--ink);vertical-align:middle}
+main{max-width:1350px;margin:auto;padding:12px 32px 32px;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:20px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px}.stage{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;justify-content:center;position:relative;overflow:hidden;min-height:625px}.event{font-size:clamp(25px,3.7vw,46px);font-weight:950;line-height:1.05;letter-spacing:-1.6px;margin:0 0 8px;max-width:100%;overflow-wrap:anywhere}.count{color:var(--muted);font-size:13px}.wheel-wrap{width:min(100%,515px);aspect-ratio:1;position:relative;margin:18px auto}.wheel{width:100%;height:100%;display:block;filter:drop-shadow(0 9px 18px #0007)}.pointer{position:absolute;left:50%;top:0%;transform:translate(-50%,-18%);width:32px;height:42px;background:var(--green);clip-path:polygon(0 0,100% 0,50% 100%);filter:drop-shadow(0 3px 2px #000);z-index:1}.spin{background:var(--pink);color:#1c111b;border:0;border-radius:11px;font-weight:900;letter-spacing:1.5px;font-size:18px;padding:15px 32px;width:min(100%,330px);box-shadow:0 5px 0 #a9376c}.spin:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 #a9376c}.small{font-size:12px;color:var(--muted);margin-top:13px}
+.side{display:flex;flex-direction:column;gap:20px}.panel h2{font-size:19px;letter-spacing:-.4px;margin:0 0 16px}.label{display:block;color:var(--muted);font-size:12px;font-weight:700;margin-bottom:6px}input[type=text],textarea{color:var(--ink);background:#151319;border:1px solid var(--line);border-radius:10px;padding:12px;width:100%}textarea{resize:vertical;min-height:170px;line-height:1.6}input[type=text]{margin-bottom:16px}.fieldline{display:flex;justify-content:space-between;align-items:center;gap:10px}.muted{color:var(--muted)}.row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.check{display:flex;gap:9px;align-items:center;font-size:13px;margin:15px 0}.check input{accent-color:var(--pink);width:17px;height:17px}.btn{background:#2d2933;color:var(--ink);border:1px solid #4c4552;border-radius:9px;padding:9px 13px;font-size:13px;font-weight:650}.btn:hover:not(:disabled){background:#403545}.header-button{background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:9px 13px}.history{margin:0;padding:0;list-style:none;max-height:230px;overflow:auto}.history li{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:10px 0}.history li:last-child{border:0}.history li span:first-child{background:#302632;color:var(--pink);font-weight:800;font-size:12px;min-width:28px;border-radius:6px;text-align:center;padding:4px}.history li strong{overflow-wrap:anywhere}.empty{color:var(--muted);font-size:13px;padding:8px 0 14px}.warning{font-size:12px;color:var(--green);margin:8px 0 0}.footer{max-width:1350px;margin:auto;padding:0 32px 25px;color:var(--muted);font-size:12px}
+dialog{color:var(--ink);background:#211a25;border:1px solid #755166;border-radius:24px;padding:32px;width:min(90vw,460px);text-align:center;box-shadow:0 26px 100px #000a}dialog::backdrop{background:#100b14ba;backdrop-filter:blur(5px)}.result-kicker{color:var(--pink);letter-spacing:2px;font-weight:900;font-size:13px;margin:0 0 12px}.winner{font-size:clamp(32px,8vw,60px);font-weight:950;letter-spacing:-1.6px;line-height:1.04;margin:15px 0 25px;overflow-wrap:anywhere;color:var(--green)}.dialog-actions{display:flex;flex-direction:column;gap:10px}.dialog-actions .spin{width:100%;font-size:14px;box-shadow:none}.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:3}.confetti i{position:absolute;top:-20px;width:9px;height:16px;animation:fall 2.6s ease-in forwards;transform:rotate(0deg)}@keyframes fall{to{transform:translate(var(--drift),110vh) rotate(720deg);opacity:0}}.present .side,.present .footer{display:none}.present main{grid-template-columns:1fr;max-width:950px}.present .stage{min-height:calc(100vh - 115px)}.present .wheel-wrap{width:min(100%,60vh,620px)}
+@media(max-width:800px){header{padding:19px 16px 8px}main{grid-template-columns:1fr;padding:10px 16px 20px;gap:14px}.panel{padding:18px}.stage{min-height:0}.wheel-wrap{width:min(100%,460px)}.side{gap:14px}.footer{padding:0 16px 20px}.brand span{display:none}}@media(prefers-reduced-motion:reduce){.confetti{display:none}}
+</style>
+</head>
+<body>
+<header><div class="brand">MOXY<span>CHICAGO</span></div><button id="present" class="header-button" aria-pressed="false">Presentation mode</button></header>
+<main>
+<section class="panel stage">
+<h1 class="event" id="eventDisplay">Spin it to win it.</h1>
+<div class="count" id="count">0 entries</div>
+<div class="wheel-wrap"><canvas id="wheel" class="wheel" width="1000" height="1000" aria-label="Raffle wheel"></canvas><div class="pointer" aria-hidden="true"></div></div>
+<button class="spin" id="spin" disabled>SPIN THE WHEEL</button>
+<div class="small" id="status" role="status">Add names to get started.</div>
+</section>
+<aside class="side">
+<section class="panel"><h2>Set up your draw</h2>
+<label class="label" for="eventTitle">Event title</label><input id="eventTitle" type="text" maxlength="85" value="Spin it to win it.">
+<div class="fieldline"><label class="label" for="names">Names · one per line</label><span class="label" id="nameCount">0 entries</span></div>
+<textarea id="names" placeholder="Paste your list here…&#10;One name per line" spellcheck="false"></textarea>
+<p class="warning" id="duplicate" hidden>Repeated names count as separate entries.</p>
+<label class="check"><input type="checkbox" id="autoRemove" checked> Remove each winner after the draw</label>
+<div class="row"><button class="btn" id="sample">Load sample names</button><button class="btn" id="clearNames">Clear names</button></div>
+</section>
+<section class="panel"><div class="fieldline"><h2>Winners</h2><span class="label" id="winsCount">0 drawn</span></div><div class="empty" id="empty">Draw a winner to start the list.</div><ol class="history" id="history"></ol><div class="row" style="margin-top:12px"><button class="btn" id="export" disabled>Export winners</button><button class="btn" id="reset" disabled>Reset history</button></div>
+</section>
+</aside>
+</main>
+<footer class="footer">No internet required. Names and results stay in this browser session; export winners before closing.</footer>
+<dialog id="result"><p class="result-kicker">WE HAVE A WINNER!</p><h2 id="winner" class="winner"></h2><form method="dialog" class="dialog-actions"><button id="continue" class="spin" value="continue" autofocus>REMOVE &amp; CONTINUE</button><button id="keep" class="btn" value="keep">Keep on wheel</button></form></dialog>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),canvas=$("wheel"),ctx=canvas.getContext("2d"),TAU=Math.PI*2,start=-Math.PI/2;
+const palette=["#ff65ac","#d0f5b1","#fff1d8","#a885e8","#ff9b80","#f5d56e","#82d9cc","#e6b7f3"];
+let entries=[],history=[],angle=0,spinning=false,picked=-1;
+function draw(a=angle){
+ const cx=500,cy=500,r=472,n=entries.length;
+ ctx.clearRect(0,0,1000,1000);ctx.save();ctx.translate(cx,cy);
+ ctx.beginPath();ctx.arc(0,0,r+14,0,TAU);ctx.fillStyle="#0e0b10";ctx.fill();
+ ctx.beginPath();ctx.arc(0,0,r+9,0,TAU);ctx.strokeStyle="#f9e9d8";ctx.lineWidth=5;ctx.stroke();
+ if(!n){ctx.beginPath();ctx.arc(0,0,r,0,TAU);ctx.fillStyle="#342b3b";ctx.fill();ctx.fillStyle="#bbb2c2";ctx.font="bold 39px system-ui";ctx.textAlign="center";ctx.fillText("ADD NAMES",0,14);}
+ else{
+ const step=TAU/n;
+ for(let i=0;i<n;i++){
+ const s=start+a+i*step,e=s+step;
+ ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,r,s,e);ctx.closePath();ctx.fillStyle=palette[i%palette.length];ctx.fill();ctx.strokeStyle="#231827";ctx.lineWidth=Math.min(3,Math.max(.8,step*20));ctx.stroke();
+ if(n<=120){const mid=s+step/2;ctx.save();ctx.rotate(mid);ctx.fillStyle="#231827";ctx.textAlign="right";ctx.textBaseline="middle";let size=Math.min(43,Math.max(12,Math.floor(step*330*.75)));ctx.font="800 "+size+"px system-ui";
+ let label=entries[i],max=345;while(label.length>1&&ctx.measureText(label).width>max){label=label.slice(0,-1)}if(label!==entries[i])label=label.slice(0,-1)+"…";ctx.fillText(label,r-22,0);ctx.restore();}
+ }
+ }
+ ctx.beginPath();ctx.arc(0,0,74,0,TAU);ctx.fillStyle="#201923";ctx.fill();ctx.strokeStyle="#fff5e7";ctx.lineWidth=6;ctx.stroke();ctx.fillStyle="#ff65ac";ctx.font="950 35px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("MOXY",0,0);ctx.restore();
+}
+function refresh(resetAngle=true){
+ entries=$("names").value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+ if(resetAngle)angle=0;
+ $("count").textContent=entries.length+" "+(entries.length===1?"entry":"entries");$("nameCount").textContent=$("count").textContent;
+ $("duplicate").hidden=new Set(entries).size===entries.length;
+ $("eventDisplay").textContent=$("eventTitle").value.trim()||"Spin it to win it.";
+ $("spin").disabled=spinning||!entries.length;
+ $("clearNames").disabled=spinning||!entries.length;
+ $("status").textContent=entries.length?"Ready when you are.":"Add names to get started.";
+ draw();
+}
+function setLock(locked){spinning=locked;for(const id of ["names","eventTitle","autoRemove","sample","clearNames","reset","present"])$(id).disabled=locked;$("spin").disabled=locked||!entries.length;if(!locked){$("clearNames").disabled=!entries.length;$("reset").disabled=!history.length;}}
+function randomIndex(n){
+ if(window.crypto&&window.crypto.getRandomValues){const a=new Uint32Array(1),limit=Math.floor(4294967296/n)*n;do{crypto.getRandomValues(a)}while(a[0]>=limit);return a[0]%n;}
+ return Math.floor(Math.random()*n);
+}
+function drawHistory(){const list=$("history");list.replaceChildren();history.forEach((h,i)=>{const li=document.createElement("li"),num=document.createElement("span"),name=document.createElement("strong");num.textContent=String(i+1).padStart(2,"0");name.textContent=h.name;li.append(num,name);list.append(li)});$("empty").hidden=history.length!==0;$("winsCount").textContent=history.length+" drawn";$("export").disabled=!history.length;$("reset").disabled=spinning||!history.length;}
+function confetti(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const d=document.createElement("div");d.className="confetti";d.setAttribute("aria-hidden","true");for(let i=0;i<75;i++){const p=document.createElement("i");p.style.left=Math.random()*100+"%";p.style.background=palette[i%palette.length];p.style.animationDelay=Math.random()*.9+"s";p.style.setProperty("--drift",(Math.random()-.5)*260+"px");d.append(p)}document.body.append(d);setTimeout(()=>d.remove(),3700)}
+function spin(){
+ if(spinning||entries.length===0)return;
+ setLock(true);$("status").textContent="Picking a winner…";
+ picked=randomIndex(entries.length);const step=TAU/entries.length;
+ const target=-(picked+.5)*step;
+ const current=(angle%TAU+TAU)%TAU, delta=((target-current)%TAU+TAU)%TAU;
+ const initial=angle,final=initial+TAU*6+delta,duration=matchMedia("(prefers-reduced-motion: reduce)").matches?150:4200,startTime=performance.now();
+ function frame(t){const progress=Math.min(1,(t-startTime)/duration),ease=1-Math.pow(1-progress,4);angle=initial+(final-initial)*ease;draw();if(progress<1){requestAnimationFrame(frame);return;}
+ angle=(final%TAU+TAU)%TAU;draw();const winner=entries[picked];history.push({name:winner,date:new Date().toISOString()});drawHistory();$("winner").textContent=winner;$("status").textContent="Winner: "+winner;
+ $("continue").textContent=$("autoRemove").checked?"REMOVE & CONTINUE":"CONTINUE";$("keep").hidden=!$("autoRemove").checked;$("result").returnValue="";$("result").showModal();confetti();}
+ requestAnimationFrame(frame);
+}
+$("result").addEventListener("cancel",e=>e.preventDefault());
+$("result").addEventListener("close",()=>{const remove=$("autoRemove").checked&&$("result").returnValue==="continue";if(remove){entries.splice(picked,1);$("names").value=entries.join("\n");}picked=-1;setLock(false);refresh(remove);drawHistory();$("spin").focus();});
+$("names").addEventListener("input",()=>refresh());$("eventTitle").addEventListener("input",()=>refresh(false));
+$("spin").addEventListener("click",spin);
+$("sample").addEventListener("click",()=>{if(entries.length&&!confirm("Replace the current names with sample names?"))return;$("names").value=["Sample A","Sample B","Sample C","Sample D","Sample E","Sample F"].join("\n");refresh();});
+$("clearNames").addEventListener("click",()=>{if(confirm("Clear all wheel entries? Winner history will stay.")){$("names").value="";refresh();}});
+$("reset").addEventListener("click",()=>{if(confirm("Clear all winner history? This will not restore removed entries.")){history=[];drawHistory();}});
+$("export").addEventListener("click",()=>{const blob=new Blob([($("eventTitle").value||"Raffle")+"\n\n"+history.map((h,i)=> (i+1)+". "+h.name+" — "+new Date(h.date).toLocaleString()).join("\n")],{type:"text/plain;charset=utf-8"});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="raffle-winners.txt";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+$("present").addEventListener("click",()=>{const p=document.body.classList.toggle("present");$("present").textContent=p?"Exit presentation":"Presentation mode";$("present").setAttribute("aria-pressed",String(p));});
+refresh();drawHistory();
+</script>
+</body>
+</html>
